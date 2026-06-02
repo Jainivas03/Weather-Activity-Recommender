@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ActivityService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">weather-activity-recommender</a> &gt; <a href="index.source.html" class="el_package">com.example.weather</a> &gt; <span class="el_source">ActivityService.java</span></div><h1>ActivityService.java</h1><pre class="source lang-java linenums">package com.example.weather;
+
+import com.example.weather.client.WeatherServiceClient;
+import com.example.weather.model.WeatherResponse;
+import jakarta.enterprise.context.ApplicationScoped;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
+
+@ApplicationScoped
+<span class="fc" id="L9">public class ActivityService {</span>
+
+    @RestClient
+    WeatherServiceClient weatherClient;
+
+    public String getRecommendation(double lat, double lon) {
+
+<span class="fc" id="L16">        WeatherResponse response =</span>
+<span class="fc" id="L17">                weatherClient.getCurrentWeather(lat, lon, true);</span>
+
+<span class="fc" id="L19">        double temp = response.currentWeather().temperature();</span>
+<span class="fc" id="L20">        int weatherCode = response.currentWeather().weatherCode();</span>
+
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (weatherCode &gt;= 51) {</span>
+<span class="fc" id="L23">            return &quot;Stay home and read a book&quot;;</span>
+        }
+
+<span class="pc bpc" id="L26" title="1 of 4 branches missed.">        if (temp &gt; 25 &amp;&amp; weatherCode == 0) {</span>
+<span class="fc" id="L27">            return &quot;Go to the beach&quot;;</span>
+        }
+
+<span class="pc bpc" id="L30" title="7 of 8 branches missed.">        if (temp &gt;= 15 &amp;&amp; temp &lt;= 25 &amp;&amp;</span>
+                (weatherCode == 0 || weatherCode == 1)) {
+<span class="nc" id="L32">            return &quot;Go for a hike&quot;;</span>
+        }
+
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if (temp &lt; 15) {</span>
+<span class="fc" id="L36">            return &quot;Visit a museum&quot;;</span>
+        }
+
+<span class="nc" id="L39">        return &quot;Go for a walk&quot;;</span>
+    }
+
+    public String applyAnomalyLogic(double temp,
+                                    int weatherCode,
+                                    String recommendation) {
+
+<span class="fc" id="L46">        double baseScore =</span>
+                (temp * 0.8) + (weatherCode * 0.2);
+
+<span class="fc" id="L49">        int score = (int) baseScore;</span>
+
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">        if ((weatherCode &amp; 1) == 1) {</span>
+<span class="fc" id="L52">            score ^= 0x0F;</span>
+        }
+
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (isTwinPrime(score)) {</span>
+<span class="fc" id="L56">            return new StringBuilder(recommendation)</span>
+<span class="fc" id="L57">                    .reverse()</span>
+<span class="fc" id="L58">                    .toString();</span>
+        }
+
+<span class="nc" id="L61">        return recommendation;</span>
+    }
+
+    private boolean isTwinPrime(int n) {
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        return isPrime(n)</span>
+<span class="pc bpc" id="L66" title="3 of 4 branches missed.">                &amp;&amp; (isPrime(n - 2) || isPrime(n + 2));</span>
+    }
+
+    private boolean isPrime(int n) {
+
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (n &lt; 2) {</span>
+<span class="nc" id="L72">            return false;</span>
+        }
+
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        for (int i = 2; i * i &lt;= n; i++) {</span>
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">            if (n % i == 0) {</span>
+<span class="nc" id="L77">                return false;</span>
+            }
+        }
+
+<span class="fc" id="L81">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

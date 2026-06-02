@@ -1,0 +1,6 @@
+com\example\weather\client\WeatherServiceClient.class
+com\example\weather\client\McpServiceClient.class
+com\example\weather\ActivityService.class
+com\example\weather\ActivityResource.class
+com\example\weather\model\WeatherResponse$CurrentWeather.class
+com\example\weather\model\WeatherResponse.class

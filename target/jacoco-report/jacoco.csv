@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+weather-activity-recommender,com.example.weather.model,WeatherResponse,0,6,0,0,0,1,0,1,0,1
+weather-activity-recommender,com.example.weather.model,WeatherResponse.CurrentWeather,0,9,0,0,0,1,0,1,0,1
+weather-activity-recommender,com.example.weather,ActivityService,26,104,17,15,5,26,13,8,0,5
+weather-activity-recommender,com.example.weather,ActivityResource,11,0,0,0,3,0,3,0,3,0

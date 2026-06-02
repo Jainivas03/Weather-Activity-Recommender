@@ -1,0 +1,6 @@
+C:\Users\HP\IdeaProjects\weather-activity-recommender\target\classes\com\example\weather\client\McpServiceClient.class
+C:\Users\HP\IdeaProjects\weather-activity-recommender\target\classes\com\example\weather\ActivityResource.class
+C:\Users\HP\IdeaProjects\weather-activity-recommender\target\classes\com\example\weather\ActivityService.class
+C:\Users\HP\IdeaProjects\weather-activity-recommender\target\classes\com\example\weather\client\WeatherServiceClient.class
+C:\Users\HP\IdeaProjects\weather-activity-recommender\target\classes\com\example\weather\model\WeatherResponse$CurrentWeather.class
+C:\Users\HP\IdeaProjects\weather-activity-recommender\target\classes\com\example\weather\model\WeatherResponse.class
